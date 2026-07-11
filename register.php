@@ -1,21 +1,17 @@
 <?php
 require "fungsi.php";
 
-if(isset($_POST["submit"])){
-    $username = $_POST["username"];
-    $password = $_POST["password"];
-
-    $password_hashed = password_hash($password, PASSWORD_DEFAULT);
-
-    $query = "INSERT INTO user (username, password) VALUES ('$username', '$password_hashed')";
+if(isset($_POST["register"])) {
     
-    mysqli_query($conn, $query);
-
-    echo "<script>
-            alert('Registrasi akun berhasil! Silakan login.');
-            window.location.href = 'index.php';
-          </script>";
-    exit;
+    if(register($_POST) > 0) {
+        echo "<script>
+                alert('User Baru Berhasil Dibuat!');
+                window.location.href = 'login.php'; 
+              </script>";
+        exit;
+    } else {
+        echo mysqli_error($conn);
+    }
 }
 ?>
 
@@ -39,7 +35,7 @@ if(isset($_POST["submit"])){
             </tr>
             <tr>
                 <td colspan="3">
-                    <button type="submit" name="submit" style="padding: 5px 15px; margin-top: 10px; cursor: pointer; background-color: #4CAF50; color: white; border: none; border-radius: 4px;">Daftar Akun</button>
+                    <button type="submit" name="register" style="padding: 5px 15px; margin-top: 10px; cursor: pointer; background-color: #4CAF50; color: white; border: none; border-radius: 4px;">Daftar Akun</button>
                 </td>
             </tr>
         </table>
